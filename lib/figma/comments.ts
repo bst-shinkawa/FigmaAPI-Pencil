@@ -5,23 +5,15 @@
  * normalized.notes に渡すための前処理。
  */
 
+import { fetchWithRetry } from "./fetchFigma";
+
 export async function fetchFigmaComments(
   fileId: string,
   token: string
 ): Promise<Map<string, string[]>> {
   const url = `https://api.figma.com/v1/files/${fileId}/comments`;
 
-  const res = await fetch(url, {
-    headers: {
-      "X-Figma-Token": token
-    }
-  });
-
-  if (!res.ok) {
-    throw new Error(`Figma comments API error: ${res.status} ${res.statusText}`);
-  }
-
-  const json = await res.json();
+  const json = await fetchWithRetry(url, token);
 
   const map = new Map<string, string[]>();
 

@@ -1,5 +1,10 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+The goal of the application is to convert Figma designs into Pencil (`.pen`) files that
+can be opened with the [pencil.dev](https://marketplace.visualstudio.com/items?itemName=pencildev.pencil) VS
+Code extension.  Unlike simple copy/paste, the converter preserves layout,
+positions and **embeds images** (as base64) so the resulting file works offline.
+
 ## Getting Started
 
 First, run the development server:
